@@ -3,6 +3,7 @@ import { loadLevelAsync } from './levels/level_loader.js';
 import { Bird } from './entities/Bird.js';
 import { BlackBird } from './entities/BlackBird.js';
 import { WhiteBird } from './entities/WhiteBird.js';
+import { YellowBird } from './entities/YellowBird.js';
 import { BlueBird } from './entities/BlueBird.js';
 import { Slingshot } from './Slingshot.js';
 
@@ -237,15 +238,27 @@ export class Game {
      * display infos about current bird (hint for the player)
     */ 
     showBirdHint() {
-        console.log('showBirdHint', this.currentBird?.constructor.name);
         const hint = document.querySelector('#bird-hint');
         if (!hint || !this.currentBird) return;
 
-        if (this.currentBird.constructor === Bird) {
-            hint.textContent = 'Oiseau rouge : cliquez sur l\'oiseau, tirez vers l\'arrière puis relâchez pour lancer';
-        } else {
-            hint.textContent = '';
+        const bird = this.currentBird;
+        let message = this.chooseMessageForRightBird(bird);
+        hint.textContent = message;
+    }
+
+    chooseMessageForRightBird(bird) {
+        if (bird instanceof YellowBird) {
+            return 'L\'oiseau jaune accélère en ligne droite';
+        } else if (bird instanceof BlueBird) {
+            return 'L\'oiseau bleu se divise en 3 petits oiseaux à l\'impact';
+        } else if (bird instanceof BlackBird) {
+            return 'L\'oiseau noir explose si vous appuyez sur la barre "Espace"';
+        } else if (bird instanceof WhiteBird) {
+            return 'L\'oiseau blanc pond un œuf explosif si vous appuyez sur la barre "Espace"';
+        } else if (bird.constructor === Bird) {
+            return 'L\'oiseau rouge: cliquez sur l\'oiseau, tirez vers l\'arrière puis relâchez pour lancer';
         }
+        return '';
     }
 
     displayBackgroundImage() {

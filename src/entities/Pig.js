@@ -17,7 +17,6 @@ export class Pig extends Entity {
         friction: 0.3,    // frottement au glissement
         inertia: Infinity,
         frictionAir: 0.02, 
-
         render: { 
           fillStyle: this.color,
           sprite: {
