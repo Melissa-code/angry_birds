@@ -131,10 +131,10 @@ export class Game {
     }
 
     /**
-     * blue bird -> into 3 small birds 
+     * Blue bird -> into 3 babies birds 
      */
     splitIntoThreeBirds(currentBird) {
-        const smallBirdImage = './src/assets/images/birdBlue.svg';
+        const smallBirdImage = './src/assets/images/birdBlueBaby.svg';
         const smallBirdImages = [smallBirdImage, smallBirdImage, smallBirdImage];
 
         const positions = this.#getBirdPositions(currentBird);
@@ -355,7 +355,7 @@ export class Game {
         // remove current bird from the world
         Matter.World.remove(this.world.engine.world, currentBird.body);
 
-        let sizeFragment = currentBird.body.circleRadius /2;
+        const sizeFragment = currentBird.body.circleRadius ;
 
         for (let i = 0; i < count; i++) {
             let body;
@@ -435,14 +435,14 @@ export class Game {
      * create small blue bird (circle) with a given position size/2 and image
      */
     #createSmallBird(x, y, size, smallBirdImage) {
-        return Bodies.circle(x, y, size / 2, {
+        return Bodies.circle(x, y, size, {
             restitution: 0.1,
             density: 0.1,
             render: {
                 sprite: {
                     texture: smallBirdImage,
-                    xScale: 0.15,
-                    yScale: 0.15
+                    xScale: 0.30,
+                    yScale: 0.30
                 }
             }
         });
