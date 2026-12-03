@@ -238,6 +238,7 @@ export class Game {
             canvas.style.backgroundImage = `url(${this.background})`;
             canvas.style.backgroundSize = 'cover';
             canvas.style.backgroundPosition = 'center';
+            canvas.style.backgroundRepeat = 'no-repeat';
         }
     }
 
@@ -330,7 +331,11 @@ export class Game {
             if (bird instanceof BlackBird) {
                 bird.powerUsed = true;
                 bird.body.isActive = false;
+
+                const x = bird.body.position.x;
+                const y = bird.body.position.y;
                 this.explode(bird);
+                this.#getExplosionImage(x, y);
                 this.addNextBird();
 
             // WhiteBird: lay egg
