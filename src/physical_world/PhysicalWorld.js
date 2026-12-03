@@ -12,10 +12,10 @@ export default class PhysicalWorld {
         this.width = width;
         this.height = height;
         this.container = container;// pour add nv element dans le DOM
-        this.birds = []; // 3 oiseaux à lancer
+        this.birds = []; // 3ou 4 oiseaux à lancer
         this.birdNumber = 1;
         this.score = 0;
-        this.nextLevel = 8; 
+        this.nextLevel = 1; 
         this.lastImage = 0; // pour ralentir le rendu à 30 img/sec
         this.interval = 1000 / 30;  // 30 img/s ->33,33 ms
 
