@@ -15,7 +15,7 @@ export default class PhysicalWorld {
         this.birds = []; // 3 oiseaux à lancer
         this.birdNumber = 1;
         this.score = 0;
-        this.nextLevel = 1; 
+        this.nextLevel = 8; 
         this.lastImage = 0; // pour ralentir le rendu à 30 img/sec
         this.interval = 1000 / 30;  // 30 img/s ->33,33 ms
 
