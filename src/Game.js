@@ -406,31 +406,16 @@ export class Game {
         ];
     }
 
-    #createEgg(x, y, size, eggImage) {
-        return Bodies.circle(x, y, size / 2, {
-            restitution: 0.3,
-            density: 0.1,
-            frictionAir: 0.05,
-            render: {
-                sprite: {
-                    texture: eggImage,
-                    xScale: 0.15,
-                    yScale: 0.15
-                }
-            },
-            label : 'egg', // label pour identifier le corps
-            isActive : true,
-            isLaunched : false,
-        });
-    }
-
+    /**
+     *  position de l'ennemi dans le canvas 
+     *  distance entre bord gauche du container et bord gauche du canvas
+     */
     #getExplosionImage(x, y) {
         const canvas = this.container.querySelector('canvas');
         const explodeImage = new Image();
         
         explodeImage.src = './src/assets/images/explode.svg';
         explodeImage.style.position = 'absolute';
-        // position de l'ennemi dans le canvas (distance entre le bord gauche du container et le bord gauche du canvas)
         explodeImage.style.left = `${canvas.offsetLeft + x - 25}px`;// 25 = 1/2 de 50 (taille de l'image-> au centre )
         explodeImage.style.top = `${canvas.offsetTop + y - 25}px`;
         explodeImage.style.width = '50px';
@@ -468,8 +453,9 @@ export class Game {
             size,
             size,
             {
-                restitution: 0.1,
-                density: 0.1,
+                restitution: 0.2,
+                density: 0.5,
+                friction: 0.3,
                 render: {
                     sprite: {
                         texture: fragmentImage,
@@ -479,5 +465,23 @@ export class Game {
                 }
             }
         );
+    }
+
+    #createEgg(x, y, size, eggImage) {
+        return Bodies.circle(x, y, size / 2, {
+            restitution: 0.3,
+            density: 0.1,
+            frictionAir: 0.05,
+            render: {
+                sprite: {
+                    texture: eggImage,
+                    xScale: 0.15,
+                    yScale: 0.15
+                }
+            },
+            label : 'egg', // label pour identifier le corps
+            isActive : true,
+            isLaunched : false,
+        });
     }
 }
