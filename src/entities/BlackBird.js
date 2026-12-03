@@ -19,7 +19,7 @@ export class BlackBird extends Bird {
         render: { 
           fillStyle: this.color,
           sprite: {
-            texture: './src/assets/images/birdBlack.svg',
+            texture: './src/assets/images/birds/birdBlack/birdBlack.svg',
             xScale: 0.4,
             yScale: 0.4,
           }

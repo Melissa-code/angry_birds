@@ -19,7 +19,7 @@ export class YellowBird extends Bird {
         render: { 
           fillStyle: this.color,
           sprite: {
-            texture: './src/assets/images/birdYellow1.svg',
+            texture: './src/assets/images/birds/birdYellow.svg',
             xScale: 0.4,
             yScale: 0.4,
           }

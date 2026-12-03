@@ -19,7 +19,7 @@ export class WhiteBird extends Bird {
         render: { 
           fillStyle: this.color,
           sprite: {
-            texture: './src/assets/images/birdWhite4.svg',
+            texture: './src/assets/images/birds/birdWhite.svg',
             xScale: 0.4,
             yScale: 0.4,
           }

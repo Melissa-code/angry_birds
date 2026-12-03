@@ -134,7 +134,7 @@ export class Game {
      * Blue bird -> into 3 babies birds 
      */
     splitIntoThreeBirds(currentBird) {
-        const smallBirdImage = './src/assets/images/birdBlueBaby.svg';
+        const smallBirdImage = './src/assets/images/birds/birdBlue/birdBlueBaby.svg';
         const smallBirdImages = [smallBirdImage, smallBirdImage, smallBirdImage];
 
         const positions = this.#getBirdPositions(currentBird);
@@ -183,8 +183,8 @@ export class Game {
 
     createMessageModal(modal, win) {
         const title = modal.querySelector('h2');
-        const winImg = './src/assets/images/victory.svg';
-        const gameOverImg = './src/assets/images/deadBird.png';
+        const winImg = './src/assets/images/modal/victory.svg';
+        const gameOverImg = './src/assets/images/modal/deadBird.png';
         const victoryOrGameOverImg = document.createElement('img');
         victoryOrGameOverImg.className = 'result-img';
         victoryOrGameOverImg.src = win ? winImg : gameOverImg;
@@ -371,7 +371,7 @@ export class Game {
     }
 
     #getEggImage() {
-        return './src/assets/images/egg.svg';
+        return './src/assets/images/birds/egg.svg';
     }
 
     /**
@@ -379,10 +379,10 @@ export class Game {
      */
     #getBlackBirdFragmentsImages() {
         return [
-            './src/assets/images/birdBlack_haut_gauche.png',
-            './src/assets/images/birdBlack_haut_droite.png',
-            './src/assets/images/birdBlack_bas_gauche.png',
-            './src/assets/images/birdBlack_bas_droite.png',
+            './src/assets/images/birds/birdBlack/birdBlack_haut_gauche.png',
+            './src/assets/images/birds/birdBlack/birdBlack_haut_droite.png',
+            './src/assets/images/birds/birdBlack/birdBlack_bas_gauche.png',
+            './src/assets/images/birds/birdBlack/birdBlack_bas_droite.png',
         ];
     }
 
@@ -419,7 +419,7 @@ export class Game {
         const canvas = this.container.querySelector('canvas');
         const explodeImage = new Image();
         
-        explodeImage.src = './src/assets/images/explode.svg';
+        explodeImage.src = './src/assets/images/birds/explode.svg';
         explodeImage.style.position = 'absolute';
         explodeImage.style.left = `${canvas.offsetLeft + x - 25}px`;// 25 = 1/2 de 50 (taille de l'image-> au centre )
         explodeImage.style.top = `${canvas.offsetTop + y - 25}px`;

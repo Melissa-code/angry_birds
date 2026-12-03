@@ -21,7 +21,7 @@ export class Pig extends Entity {
         render: { 
           fillStyle: this.color,
           sprite: {
-            texture: './src/assets/images/pig4.svg',
+            texture: './src/assets/images/pig/pig.svg',
             xScale: 0.4,
             yScale: 0.4,
           }
