@@ -1,5 +1,5 @@
 import { Bird } from './Bird.js';
-
+import { ASSETS } from '../config/assets.js';
 export class BlueBird extends Bird {
 
   constructor(x, y, radius, color, isStatic) {
@@ -20,7 +20,7 @@ export class BlueBird extends Bird {
         render: { 
           fillStyle: this.color,
           sprite: {
-            texture: './src/assets/images/birds/birdBlue/birdBlue.svg',
+            texture: ASSETS.birds.blue,
             xScale: 0.4,
             yScale: 0.4,
           }

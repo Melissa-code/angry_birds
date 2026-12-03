@@ -6,6 +6,7 @@ import { WhiteBird } from './entities/WhiteBird.js';
 import { YellowBird } from './entities/YellowBird.js';
 import { BlueBird } from './entities/BlueBird.js';
 import { Slingshot } from './Slingshot.js';
+import { ASSETS } from './config/assets.js';
 
 // pour av methodes de creation des bodies (rectangle, circle, polygon...)
 const Bodies = Matter.Bodies; 
@@ -137,7 +138,7 @@ export class Game {
      * Blue bird -> into 3 babies birds 
      */
     splitIntoThreeBirds(currentBird) {
-        const smallBirdImage = './src/assets/images/birds/birdBlue/birdBlueBaby.svg';
+        const smallBirdImage = ASSETS.birds.blueBaby;
         const smallBirdImages = [smallBirdImage, smallBirdImage, smallBirdImage];
 
         const positions = this.#getBirdPositions(currentBird);
@@ -174,7 +175,7 @@ export class Game {
         
         const win = (typeMessage === 'win');
 
-        this.createMessageModal(modal, win); 
+        this.#createMessageModal(modal, win); 
       
         nextLevelBtn.textContent = 'Prochain niveau';
         resetBtn.textContent = 'Rejouer';
@@ -182,21 +183,6 @@ export class Game {
         nextLevelBtn.style.display = win ? 'inline-block' : 'none';
         resetBtn.style.display = win ? 'none' : 'inline-block';
         modal.style.display = 'flex';
-    }
-
-    createMessageModal(modal, win) {
-        const title = modal.querySelector('h2');
-        const winImg = './src/assets/images/modal/victory.svg';
-        const gameOverImg = './src/assets/images/modal/deadBird.png';
-        const victoryOrGameOverImg = document.createElement('img');
-        victoryOrGameOverImg.className = 'result-img';
-        victoryOrGameOverImg.src = win ? winImg : gameOverImg;
-        victoryOrGameOverImg.alt = win ? ' Gagné' : ' Perdu';
-
-        title.querySelector('.result-img')?.remove();
-
-        title.textContent = win ? ' Gagné' : ' Perdu';
-        title.prepend(victoryOrGameOverImg);
     }
 
     loadNextLevel() {
@@ -242,34 +228,13 @@ export class Game {
         if (!hint || !this.currentBird) return;
 
         const bird = this.currentBird;
-        let message = this.chooseMessageForRightBird(bird);
+        let message = this.#chooseMessageForRightBird(bird);
         hint.textContent = message;
     }
 
-    chooseMessageForRightBird(bird) {
-        if (bird instanceof YellowBird) {
-            return 'L\'oiseau jaune accélère en ligne droite';
-        } else if (bird instanceof BlueBird) {
-            return 'L\'oiseau bleu se divise en 3 petits oiseaux à l\'impact';
-        } else if (bird instanceof BlackBird) {
-            return 'L\'oiseau noir explose si vous appuyez sur la barre "Espace"';
-        } else if (bird instanceof WhiteBird) {
-            return 'L\'oiseau blanc pond un œuf explosif si vous appuyez sur la barre "Espace"';
-        } else if (bird.constructor === Bird) {
-            return 'L\'oiseau rouge: cliquez sur l\'oiseau, tirez vers l\'arrière puis relâchez pour lancer';
-        }
-        return '';
-    }
-
+    // 0% position (x, y) for the background image
     displayBackgroundImage() {
-        const canvas = this.container.querySelector('canvas');
-
-        if (canvas) {
-            canvas.style.backgroundImage = `url(${this.background})`;
-            canvas.style.backgroundSize = 'cover';
-            canvas.style.backgroundPosition = 'center';
-            canvas.style.backgroundRepeat = 'no-repeat';
-        }
+        this.world.bgStyle = `url(${this.background}) 0% 0% / 1200px 500px no-repeat`;
     }
 
     // ----------- private methods ------------
@@ -401,7 +366,7 @@ export class Game {
     }
 
     #getEggImage() {
-        return './src/assets/images/birds/egg.svg';
+        return ASSETS.birds.egg;
     }
 
     /**
@@ -409,10 +374,10 @@ export class Game {
      */
     #getBlackBirdFragmentsImages() {
         return [
-            './src/assets/images/birds/birdBlack/birdBlack_haut_gauche.png',
-            './src/assets/images/birds/birdBlack/birdBlack_haut_droite.png',
-            './src/assets/images/birds/birdBlack/birdBlack_bas_gauche.png',
-            './src/assets/images/birds/birdBlack/birdBlack_bas_droite.png',
+            ASSETS.birds.blackHautGauche,
+            ASSETS.birds.blackHautDroite,
+            ASSETS.birds.blackBasGauche,
+            ASSETS.birds.blackBasDroite,
         ];
     }
 
@@ -449,7 +414,7 @@ export class Game {
         const canvas = this.container.querySelector('canvas');
         const explodeImage = new Image();
         
-        explodeImage.src = './src/assets/images/birds/explode.svg';
+        explodeImage.src = ASSETS.birds.explode;
         explodeImage.style.position = 'absolute';
         explodeImage.style.left = `${canvas.offsetLeft + x - 25}px`;// 25 = 1/2 de 50 (taille de l'image-> au centre )
         explodeImage.style.top = `${canvas.offsetTop + y - 25}px`;
@@ -518,5 +483,35 @@ export class Game {
             isActive : true,
             isLaunched : false,
         });
+    }
+
+    #createMessageModal(modal, win) {
+        const title = modal.querySelector('h2');
+        const winImg = ASSETS.modal.victory;
+        const gameOverImg = ASSETS.modal.deadBird;
+        const victoryOrGameOverImg = document.createElement('img');
+        victoryOrGameOverImg.className = 'result-img';
+        victoryOrGameOverImg.src = win ? winImg : gameOverImg;
+        victoryOrGameOverImg.alt = win ? ' Gagné' : ' Perdu';
+
+        title.querySelector('.result-img')?.remove();
+
+        title.textContent = win ? ' Gagné' : ' Perdu';
+        title.prepend(victoryOrGameOverImg);
+    }
+
+    #chooseMessageForRightBird(bird) {
+        if (bird instanceof YellowBird) {
+            return 'L\'oiseau jaune accélère en ligne droite';
+        } else if (bird instanceof BlueBird) {
+            return 'L\'oiseau bleu se divise en 3 petits oiseaux à l\'impact';
+        } else if (bird instanceof BlackBird) {
+            return 'L\'oiseau noir explose si vous appuyez sur la barre "Espace"';
+        } else if (bird instanceof WhiteBird) {
+            return 'L\'oiseau blanc pond un œuf explosif si vous appuyez sur la barre "Espace"';
+        } else if (bird.constructor === Bird) {
+            return 'L\'oiseau rouge: cliquez sur l\'oiseau, tirez vers l\'arrière puis relâchez pour lancer';
+        }
+        return '';
     }
 }

@@ -45,7 +45,7 @@ canvas {
 
 /* infos sur l'oiseau courant */
 
- .bird-hint {
+.bird-hint {
   position: absolute;
   top: 5rem;
   left: 50%;
@@ -55,6 +55,7 @@ canvas {
   border-radius: 6px;
   background: rgba(255, 255, 255, 0.85);
   border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
   font-size: 1rem;
   white-space: nowrap;
   pointer-events: none; 

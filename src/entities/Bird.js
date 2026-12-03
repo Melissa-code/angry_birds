@@ -1,4 +1,5 @@
 import { Entity } from './Entity.js';
+import { ASSETS } from '../config/assets.js';
 
 export class Bird extends Entity {
 
@@ -19,7 +20,7 @@ export class Bird extends Entity {
         render: { 
           fillStyle: this.color,
           sprite: {
-            texture: './src/assets/images/birds/birdRed.svg',
+            texture: ASSETS.birds.red,
             xScale: 0.25,
             yScale: 0.25,
 

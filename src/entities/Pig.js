@@ -1,5 +1,5 @@
 import { Entity } from './Entity.js';
-
+import { ASSETS } from '../config/assets.js';
 export class Pig extends Entity {
 
   constructor(x, y, radius, color) {
@@ -20,7 +20,7 @@ export class Pig extends Entity {
         render: { 
           fillStyle: this.color,
           sprite: {
-            texture: './src/assets/images/pig/pig.svg',
+            texture: ASSETS.pig,
             xScale: 0.4,
             yScale: 0.4,
           }

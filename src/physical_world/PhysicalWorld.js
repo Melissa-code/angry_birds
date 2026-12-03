@@ -37,6 +37,10 @@ export default class PhysicalWorld {
        
         // Score design sur canvas afficé après le rendu de Matter.js
         Matter.Events.on(this.render, 'afterRender', () => {
+            // Matter réécrit le style du canvas, donc on doit le remettre
+            if (this.bgStyle) {
+                this.render.canvas.style.background = this.bgStyle;
+            }
             this.refreshZoneInfos();
         });
     }
