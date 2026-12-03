@@ -6,7 +6,8 @@ import { WhiteBird } from './entities/WhiteBird.js';
 import { BlueBird } from './entities/BlueBird.js';
 import { Slingshot } from './Slingshot.js';
 
-const Bodies = Matter.Bodies; // pour av methodes de creation des bodies (rectangle, circle, polygon...)
+// pour av methodes de creation des bodies (rectangle, circle, polygon...)
+const Bodies = Matter.Bodies; 
 
 export class Game {
 
@@ -166,20 +167,33 @@ export class Game {
         const nextLevelBtn = document.querySelector('#next-level-btn');
         const resetBtn = document.querySelector('#reset-btn-modal');
 
-        if (!modal || !nextLevelBtn || !resetBtn) {
-            console.error('Il manque des éléments dans leDOM');
-            return;
-        }
-
+        if (!modal || !nextLevelBtn || !resetBtn) return;
+        
         const win = (typeMessage === 'win');
 
-        modal.querySelector('h2').textContent = win ? '🎉 Gagné' : '💀 Game Over';
+        this.createMessageModal(modal, win); 
+      
         nextLevelBtn.textContent = 'Prochain niveau';
         resetBtn.textContent = 'Rejouer';
 
         nextLevelBtn.style.display = win ? 'inline-block' : 'none';
         resetBtn.style.display = win ? 'none' : 'inline-block';
         modal.style.display = 'flex';
+    }
+
+    createMessageModal(modal, win) {
+        const title = modal.querySelector('h2');
+        const winImg = './src/assets/images/victory.svg';
+        const gameOverImg = './src/assets/images/deadBird.png';
+        const victoryOrGameOverImg = document.createElement('img');
+        victoryOrGameOverImg.className = 'result-img';
+        victoryOrGameOverImg.src = win ? winImg : gameOverImg;
+        victoryOrGameOverImg.alt = win ? ' Gagné' : ' Perdu';
+
+        title.querySelector('.result-img')?.remove();
+
+        title.textContent = win ? ' Gagné' : ' Perdu';
+        title.prepend(victoryOrGameOverImg);
     }
 
     loadNextLevel() {

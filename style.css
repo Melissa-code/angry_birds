@@ -41,6 +41,11 @@ canvas {
     text-align: center;
 }
 
+.result-img {
+  width: 2.5rem;
+  margin-right: 0.3rem;
+}
+
 #next-level-btn, #reset-btn-modal {
     display: none;
     margin: 15px;

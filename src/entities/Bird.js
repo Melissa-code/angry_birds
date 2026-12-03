@@ -20,8 +20,8 @@ export class Bird extends Entity {
           fillStyle: this.color,
           sprite: {
             texture: './src/assets/images/birdRed4.svg',
-            xScale: 0.3,
-            yScale: 0.3,
+            xScale: 0.25,
+            yScale: 0.25,
 
           }
          }

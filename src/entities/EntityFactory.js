@@ -9,7 +9,9 @@ import { Block } from './Block.js';
 
 export class EntityFactory {
 
-  static createEntity(type, x, y, radius = null, width = null, height = null, color = null, isStatic = true, kind = 'red') {
+  static createEntity(
+    type, x, y, radius = null, width = null, height = null, color = null, isStatic = true, kind = 'red'
+  ) {
     switch (type) {
       case 'ground':
         return new Ground(x, y, width, height, color);
