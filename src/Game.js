@@ -59,6 +59,7 @@ export class Game {
         this.currentBird = this.birds[this.currentIndexBird];
 
         this.slingshot = new Slingshot(this.container, this.currentBird);
+        this.showBirdHint(); 
 
         this.world.run();
 
@@ -85,6 +86,7 @@ export class Game {
 
         if (this.currentIndexBird < this.birds.length) {
             this.currentBird = this.birds[this.currentIndexBird];
+            this.showBirdHint(); // indications
             this.world.birdNumber = this.currentIndexBird + 1;
             this.world.addNextBird(this.currentBird.body); // monde phys
             this.world.refreshZoneInfos();
@@ -229,6 +231,21 @@ export class Game {
 
         victoryModal.style.display = 'none';
         this.loadNextLevel();
+    }
+
+    /** 
+     * display infos about current bird (hint for the player)
+    */ 
+    showBirdHint() {
+        console.log('showBirdHint', this.currentBird?.constructor.name);
+        const hint = document.querySelector('#bird-hint');
+        if (!hint || !this.currentBird) return;
+
+        if (this.currentBird.constructor === Bird) {
+            hint.textContent = 'Oiseau rouge : cliquez sur l\'oiseau, tirez vers l\'arrière puis relâchez pour lancer';
+        } else {
+            hint.textContent = '';
+        }
     }
 
     displayBackgroundImage() {

@@ -15,6 +15,15 @@
 </head>
 
 <body>
+    <!-- indication au sujet de l'oiseau courant -->
+    <div id="bird-hint" class="bird-hint"></div>
+
+    <!-- reinitialiser le jeu -->
+    <div>
+        <button id="reset-btn" title="Rejouer" aria-label="Rejouer">🔄</button>
+    </div>
+
+    <!-- modal info: gagné/perdu -->
     <div id="victory-modal">
         <div class="modal-content">
             <h2></h2>
@@ -22,10 +31,6 @@
             <button id="reset-btn-modal"></button>
         </div>
     </div> 
-
-    <div>
-        <button id="reset-btn" title="Rejouer">🔄</button>
-    </div>
 
     <!-- Sécurité: jeu dans un module ES -->
     <script type="module" src="./src/main.js"></script>

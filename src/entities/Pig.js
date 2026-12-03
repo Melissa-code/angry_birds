@@ -13,7 +13,7 @@ export class Pig extends Entity {
       this.radius, 
       { 
         restitution: 0.1, //moins de rebondissement que l'oiseau 
-        density: 0.02,      
+        density: 0.01,      
         friction: 0.3,    // frottement au glissement
         inertia: Infinity,
         frictionAir: 0.02, 

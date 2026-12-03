@@ -8,6 +8,8 @@ body {
   margin: 0;
   min-height: 100vh;
   display: flex;
+  flex-direction: column;
+  align-items: center;
   background: linear-gradient(
     180deg,
     rgb(232, 241, 244) 0%,
@@ -20,6 +22,45 @@ body {
 canvas { 
     margin: auto; 
 }
+
+/* bouton de réinitialisation (haut droite) */
+
+#reset-btn {
+  position: fixed;
+  top: 5rem;
+  right: 5rem;
+  width: 3rem;
+  height: 3rem;
+  font-size: 1.8rem;
+  border: none;
+  border-radius: 50%;
+  background: white;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+#reset-btn:hover { 
+    background: #ffe9a8; 
+}
+
+/* infos sur l'oiseau courant */
+
+ .bird-hint {
+  position: absolute;
+  top: 5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  padding: 1rem 2rem;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  font-size: 1rem;
+  white-space: nowrap;
+  pointer-events: none; 
+}
+
+/* modal de victoire / défaite  */
 
 #victory-modal {
     display: none;
@@ -58,29 +99,5 @@ canvas {
     color: white;
 }
 
-#reset-btn {
-  position: fixed;
-  top: 60px;
-  right: 90px;
-  width: 50px;
-  height: 50px;
-  font-size: 26px;
-  border: none;
-  border-radius: 50%;
-  background: white;
-  cursor: pointer;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
-}
-
-#reset-btn:hover { 
-    background: #ffe9a8; 
-}
-
-@media screen and (min-width: 1300px) {
-    #reset-btn {
-        top: 240px;
-        right: 200px;
-        }
-}
 
 
