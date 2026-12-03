@@ -24,7 +24,7 @@ export class Slingshot {
             y: newBird.body.position.y 
         };
         // S'assure qu'il est bien statique sur le lanceur
-        // Matter.Body.setStatic(newBird.body, true);
+        //Matter.Body.setStatic(newBird.body, true);
     }
 
     /**

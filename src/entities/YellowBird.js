@@ -15,7 +15,7 @@ export class YellowBird extends Bird {
       {
         isStatic: isStatic,
         restitution: 0.3, // rebondissement
-        density: 0.2,     // densité
+        density:  0.05,     // densité
         render: { 
           fillStyle: this.color,
           sprite: {
@@ -29,10 +29,5 @@ export class YellowBird extends Bird {
     this.body.label = 'bird'; // label pour identifier le corps
     this.body.isActive = true; 
     this.body.isLaunched = false;
-  }
-
-  // accélère en ligne droite (multiplie la vitesse par 2)
-  usePower() {
-     //
   }
 }
