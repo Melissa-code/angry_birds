@@ -84,6 +84,7 @@ export class Game {
     }
 
     addNextBird() {
+        clearTimeout(this.birdTimer); 
         this.currentIndexBird ++;
 
         if (this.currentIndexBird < this.birds.length) {
@@ -92,6 +93,15 @@ export class Game {
             this.world.birdNumber = this.currentIndexBird + 1;
             this.world.addNextBird(this.currentBird.body); // monde phys
             this.world.refreshZoneInfos();
+
+            // copy bird to use inside setTimeout
+            let currentBird = this.currentBird;
+            this.birdTimer = setTimeout(() => {
+                currentBird.isActive = false; 
+                if (currentBird === this.currentBird) {
+                    this.addNextBird();
+                }
+            }, 6000);
 
             this.slingshot.updateBird(this.currentBird); //rejoue
 
@@ -294,7 +304,6 @@ export class Game {
                 const bird = this.detectCollision(bodyA, bodyB, 'bird'); 
                 if (bird && bird.isActive) {
                     bird.isActive = false; // l'oiseau est touché
-
                     this.addNextBird();
                 }
             });
