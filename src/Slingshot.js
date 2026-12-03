@@ -46,10 +46,12 @@ export class Slingshot {
         let speedMultiplier = 0.25; // Ajustez ce facteur pour contrôler la vitesse de lancement
         this.currentBird.body.isLaunched = true; 
 
+        // Yellow rapid acceleration
         if (this.currentBird instanceof YellowBird) {
             speedMultiplier = 0.5;
         }
 
+        // Black and White birds moderate acceleration
         if (this.currentBird instanceof BlackBird || this.currentBird instanceof WhiteBird) {
             speedMultiplier = 0.3;
         }

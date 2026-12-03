@@ -3,7 +3,7 @@ import { Bird } from './Bird.js';
 export class YellowBird extends Bird {
 
   constructor(x, y, radius, color, isStatic) {
-    super(x, y, radius, isStatic);
+    super(x, y, radius, color, isStatic);
     this.color = color; 
     this.powerUsed = false;
 
@@ -15,7 +15,7 @@ export class YellowBird extends Bird {
       {
         isStatic: isStatic,
         restitution: 0.3, // rebondissement
-        density:  0.05,     // densité
+        density: 0.05,    // densité
         render: { 
           fillStyle: this.color,
           sprite: {

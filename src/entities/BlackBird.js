@@ -14,12 +14,12 @@ export class BlackBird extends Bird {
       this.radius, 
       {
         isStatic: isStatic,
-        restitution: 0.4, // rebondissement
-        density: 0.3,     // densité
+        restitution: 0.3, // rebondissement
+        density:  0.05,      // densité
         render: { 
           fillStyle: this.color,
           sprite: {
-            texture: './src/assets/images/birdBlack1.svg',
+            texture: './src/assets/images/birdBlack.svg',
             xScale: 0.4,
             yScale: 0.4,
           }
