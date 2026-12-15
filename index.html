@@ -15,21 +15,38 @@
 </head>
 
 <body>
-    <!-- indication au sujet de l'oiseau courant -->
-    <div id="bird-hint" class="bird-hint"></div>
-
-    <!-- reinitialiser le jeu -->
-    <div>
-        <button id="reset-btn" title="Rejouer" aria-label="Rejouer">🔄</button>
+    <div id="mobile-warning">
+        <div>
+            <p>
+                <img src="./src/assets/images/birds/birdRed.svg" 
+                    alt="Angry Birds Smash"
+                    width="60" 
+                    height="60">
+            </p>
+            <p>
+                Ce jeu ne se joue que sur ordinateur. 
+                Il nécessite d'utiliser les touches du clavier.
+            </p>
+        </div>
     </div>
 
-    <!-- modal info: gagné/perdu -->
-    <div id="victory-modal">
-        <div class="modal-content">
-            <h2></h2>
-            <button id="next-level-btn"></button>
-            <button id="reset-btn-modal"></button>
+    <div id="game-container">
+        <!-- indication au sujet de l'oiseau courant -->
+        <div id="bird-hint" class="bird-hint"></div>
+
+        <!-- reinitialiser le jeu -->
+        <div>
+            <button id="reset-btn" title="Rejouer" aria-label="Rejouer">🔄</button>
         </div>
+
+        <!-- modal info: gagné/perdu -->
+        <div id="victory-modal">
+            <div class="modal-content">
+                <h2></h2>
+                <button id="next-level-btn"></button>
+                <button id="reset-btn-modal"></button>
+            </div>
+        </div> 
     </div> 
 
     <!-- Sécurité: jeu dans un module ES -->

@@ -11,7 +11,7 @@ Le joueur lance un oiseau à l'aide d'un lance-pierre pour que les structures s'
 | | | |
 |:---:|:---:|:---:|
 | <img alt="Niveau 1-oiseau rouge" src="./src/assets/images/screens/screen_red.png" width="250"> | <img alt="Niveau 4-oiseau jaune" src="./src/assets/images/screens/screen_yellow.png" width="250"> | <img alt="Niveau 6-oiseau noir" src="./src/assets/images/screens/screen_black.png" width="250"> |
-| <img alt="Niveau 8-oiseau bleu" src="./src/assets/images/screens/screen_blue.png" width="250"> | <img alt="Niveau 9-poule" src="./src/assets/images/screens/screen_white.png" width="250"> 
+| <img alt="Niveau 8-oiseau bleu" src="./src/assets/images/screens/screen_blue.png" width="250"> | <img alt="Niveau 9-poule" src="./src/assets/images/screens/screen_white.png" width="250"> | <img alt="Message sur mobile" src="./src/assets/images/screens/screen_mobile.png" width="100">
 | | | |
 
 ## 1. Contexte 
