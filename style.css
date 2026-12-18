@@ -43,7 +43,6 @@ canvas {
     z-index: 9999;
   }
 
-  /* cache canvas Matter.js */
   canvas {
     display: none;
   }
@@ -51,11 +50,7 @@ canvas {
   #game-container {
     display: none;
   }
-}
-
-  #game-container {
-    display: none;
-}
+} 
 
 /* bouton de réinitialisation (haut droite) */
 

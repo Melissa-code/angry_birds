@@ -106,8 +106,9 @@ export class Game {
             this.slingshot.updateBird(this.currentBird); //rejoue
 
         } else {
-            // console.log('Il n\'y a plus d\'oiseaux');
+            console.log('Il n\'y a plus d\'oiseaux');
             const activePigs = this.world.getPigs().filter(pig => pig.isActive);
+            console.log('Active pigs:', activePigs);
     
             if (activePigs.length > 0 && !this.hasWon) {
                 this.showMessage('lose');
